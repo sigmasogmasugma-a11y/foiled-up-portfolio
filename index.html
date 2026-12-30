@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foiled Up model portfolio</title>
+<meta name="description" content="The best 3D cartoon models from the game Foiled Up. Drag any character to turn it round.">
+<meta property="og:title" content="Foiled Up model portfolio">
+<meta property="og:description" content="The best 3D cartoon models from the game Foiled Up. Drag any character to turn it round.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sigmasogmasugma-a11y.github.io/foiled-up/cover.jpg">
+<link rel="icon" href="img/big_Hero.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--teal:#14595c;--deep:#0d4144;--sun:#ffc233;--ink:#211a1e;--paper:#f4ecd8;--red:#d8432b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--teal);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:clamp(20px,2.2vw,26px)}
+p{margin:0;max-width:60ch}
+img{max-width:100%;height:auto;display:block}
+section,header,footer{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+section>*,header>*{max-width:1240px;margin-inline:auto}
+.top{margin-bottom:clamp(20px,3vw,40px);display:grid;gap:10px}
+
+header{background:var(--teal);color:#fff;padding-block:clamp(20px,3vw,36px) 0;position:relative;overflow:clip}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;gap:16px;padding-top:12px}
+h1 img{width:min(100%,560px)}
+.say{padding-bottom:clamp(32px,6vw,88px);display:grid;gap:20px;font-size:19px}
+.crew{position:relative;aspect-ratio:1/.86}
+.crew img{position:absolute;bottom:0}
+.crew .kev{width:82%;left:9%;bottom:15%}
+.crew .gat{width:50%;left:-1%;bottom:1%}
+.crew .flu{width:42%;right:-5%;bottom:3%}
+.crew .her{width:40%;left:34%;bottom:-2%}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:800}
+nav a{color:#fff;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:6px;padding:10px 0}
+a:focus-visible,.turn:focus-visible{outline:4px solid var(--red);outline-offset:3px;border-radius:6px}
+
+.hero{background:var(--sun)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .txt{display:grid;gap:18px;font-size:18px}
+.poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+figure{margin:0}
+figcaption{font-weight:800;font-size:15px;text-align:center}
+
+.boss{background:var(--ink);color:#fff}
+.boss .turn{cursor:grab}
+.kevin{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:24px}
+.kevin h3{font-size:clamp(34px,5vw,56px);color:var(--sun)}
+.kevin div{display:grid;gap:12px;font-size:18px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.folk{background:var(--paper)}
+.foes{background:var(--teal);color:#fff}
+.junk{background:#8ed0c6}
+.rack{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(12px,2vw,28px)}
+.card{display:grid;gap:4px;align-content:start;text-align:center;justify-items:center}
+.card p{font-size:15px;line-height:1.35;max-width:26ch}
+
+.turn{position:relative;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.turn:active{cursor:grabbing}
+.turn img,.turn i{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.wide{grid-column:span 2}.wide .turn{aspect-ratio:2/1;overflow:hidden}
+.turn i{background-size:600% 400%;visibility:hidden}
+.turn.on img{visibility:hidden}.turn.on i{visibility:visible}
+.turn.wait::after{content:"";position:absolute;left:50%;bottom:4%;width:26px;height:26px;margin-left:-13px;border:4px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+
+.close{background:var(--red);color:#fff}
+.close .grid{--n:3}
+.zoom{aspect-ratio:1;overflow:hidden;background:var(--paper)}
+.zoom img{width:100%;height:100%;object-fit:cover}
+.close figcaption{text-align:left;padding-top:10px;font-weight:600;font-size:16px}
+.rack .grid{display:flex;flex-wrap:wrap;justify-content:center;--n:7}.rack li{width:calc((100% - (var(--n) - 1)*28px)/var(--n))}
+.rack img{aspect-ratio:1/1.25;object-fit:contain;width:100%}
+.rack li,.rack ul{list-style:none;margin:0;padding:0}
+.rack li{display:grid;gap:8px;text-align:center;font-weight:800;font-size:15px;line-height:1.25;align-content:start}
+footer{background:var(--ink);color:#fff}
+footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer img{width:180px}
+
+@media(max-width:1000px){.folk .grid{--n:3!important}.foes .grid{--n:3!important}.rack .grid{--n:5}.wide,.folk .card:first-child{grid-column:1/-1}.folk .card:first-child .turn{max-width:460px}}
+@media(max-width:680px){
+ header .in,.hero .in,.kevin{grid-template-columns:minmax(0,1fr)}
+ .say{padding-bottom:0}.crew{margin-top:8px}
+ .folk .grid,.foes .grid,.junk .grid{--n:2!important}.rack .grid{--n:3}.wide,.folk .card:first-child{grid-column:auto}.wide{grid-column:1/-1}
+ .three{grid-template-columns:repeat(2,minmax(0,1fr))}.three>:first-child{grid-column:1/-1}
+ .close .grid{--n:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.turn.wait::after{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="in">
+  <div class="say">
+   <h1><img src="img/logo.webp" alt="Foiled Up" width="1083" height="575"></h1>
+   <p>The best 3D models from a co-op brawler set in a sewer, where the junk is alive and most of it wants to fight.</p>
+   <nav aria-label="Sections"><a href="#hero">Hero</a><a href="#bosses">Bosses</a><a href="#folk">Sewer folk</a><a href="#enemies">Enemies</a><a href="#junk">Living junk</a><a href="#weapons">Weapons</a></nav>
+  </div>
+  <div class="crew" role="img" aria-label="Y2Kevin, the Sewer Gator, King Flush and the tin foil hero">
+   <img class="kev" src="img/big_Kevin.webp" alt=""><img class="gat" src="img/big_Gator.webp" alt=""><img class="flu" src="img/big_Flush.webp" alt=""><img class="her" src="img/big_Hero.webp" alt="">
+  </div>
+ </div>
+</header>
+
+<section class="hero" id="hero"><div class="in">
+ <div data-t="Hero" data-n="Tin Foil Man"></div>
+ <div class="txt">
+  <h2>Tin Foil Man</h2>
+  <p>The hero is a living ball of kitchen foil with button eyes, noodle arms and gloves too big for him. He sticks junk to himself to get stronger, so his head, arms and legs all swap out.</p>
+  <p><strong>Drag him, or anybody else on this page, to turn them round.</strong></p>
+  <div class="poses">
+   <figure><img src="img/Hero_qtip.webp" alt="Tin Foil Man holding a giant Q-tip" loading="lazy"><figcaption>Q-tip</figcaption></figure>
+   <figure><img src="img/Hero_umbrella.webp" alt="Tin Foil Man leaning on an umbrella" loading="lazy"><figcaption>Umbrella</figcaption></figure>
+   <figure><img src="img/Hero_spray.webp" alt="Tin Foil Man carrying a spray can" loading="lazy"><figcaption>Spray can</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="boss" id="bosses">
+ <div class="top"><h2>Bosses and big ones</h2></div>
+ <div class="kevin"><div data-t="Kevin" data-n="Y2Kevin"></div><div><h3>Y2Kevin</h3><p>The last boss of a run. He's an old quantum computer the size of a garage, with tape reels for lungs, a gold core in his chest and a 1998 screen for a face. He still thinks it's 1998.</p></div></div>
+ <div class="three" id="g-boss"></div>
+</section>
+
+<section class="folk" id="folk"><div class="top"><h2>Sewer folk</h2><p>They sell things, lend things and get in the way. Each one is a piece of junk first and a person second.</p></div><div class="grid" id="g-folk" style="--n:5"></div></section>
+
+<section class="foes" id="enemies"><div class="top"><h2>Enemies</h2><p>If you wouldn't find it in a dumpster or a sewer pipe, it isn't in here.</p></div><div class="grid" id="g-foes" style="--n:5"></div></section>
+
+<section class="close" id="close"><div class="top"><h2>Up close</h2></div><div class="grid">
+ <figure><div class="zoom"><img src="img/zoom_a.webp" alt="Close view of Y2Kevin's gold core" loading="lazy"></div><figcaption>Y2Kevin's gold core, seen through the window in his chest.</figcaption></figure>
+ <figure><div class="zoom"><img src="img/zoom_b.webp" alt="Close view of Rusty's face" loading="lazy"></div><figcaption>Rusty's wood grain and heavy lids are inked on by brush stroke.</figcaption></figure>
+ <figure><div class="zoom"><img src="img/zoom_c.webp" alt="Close view of the Sewer Gator's mouth" loading="lazy"></div><figcaption>Flat colour, one hard shadow and a thin outline, even on the gator's teeth.</figcaption></figure>
+</div></section>
+
+<section class="junk" id="junk"><div class="top"><h2>Living junk</h2><p>The rooms are full of things that look back at you.</p></div><div class="grid" id="g-junk" style="--n:3"></div></section>
+
+<section class="rack" id="weapons"><div class="top"><h2>All fourteen weapons</h2></div><ul class="grid" id="g-wp"></ul></section>
+
+<footer><div><img src="img/logo.webp" alt="Foiled Up" loading="lazy" width="1083" height="575"><p>All pictures are the game's own 3D models, rendered in Blender.</p></div></footer>
+
+<script>{
+const G={
+ boss:[['Flush','King Flush','He owns the middle of the Drain. Don\'t get flushed.'],['Jumbo','Jumbo Teeth','Has never been to a dentist.'],['Matt','Big Matt','Slept on by everybody. Now it\'s his turn.']],
+ folk:[['Rusty','Rusty the Music Box','Sells upgrades that stay forever.'],['Bath','Captain Bathtub','Drives a bathtub down a river of sludge.'],['Jury','The Jury','Moldy eggs with no mercy.'],['Can','Rusty Can','Used to be beans.'],['Dice','The Gambler','Three cards, one part.'],['Tailor','The Tailor','Sews a second part on.'],['Steve','Moldy Steve','Free samples. That should worry you.'],['Sal','Sal the Stapler','Lends buttons. Wants them back.'],['Phone','Tin Can Phone','Calls your friends.'],['Lost','Lost & Found','Trades one of your parts for another.']],
+ foes:[['Gator','Sewer Gator','Used to be somebody\'s pet. Then somebody flushed him.'],['Dumpster','The Dumpster','Eats his friends.'],['JunkBall','Junk Ball','Started out as a paper clip. Kept rolling.'],['BagBoy','Bag Boy','Full of rubbish, and happy to share it.'],['Sludge','Sludge','Nobody knows what\'s in it.'],['Flies','The Flies','Thirty flies follow this apple. It\'s in charge.'],['StinkBin','Stink Bin','Just a bin. Come a bit closer.'],['Worm','Garbage Worm','Cans, bottles and slime.']],
+ junk:[['HgFish','Giant goldfish'],['Train','The late train'],['Washer','Washing machine'],['BathDuck','Rubber duck'],['TinBot','Tin robot'],['RatLocker','Rat locker']]};
+const W=[['WpSwab','Q-tip'],['WpBrollyO','Umbrella'],['WpScissor','Giant scissors'],['WpRazor','Razor blade'],['WpPlunge','Plunger'],['WpSwatter','Fly swatter'],['WpMatch','Giant match'],['WpSpray','Spray can'],['WpDryer','Hair dryer'],['WpSock','Sock of marbles'],['WpYoyo','Yo-yo'],['WpRod','Fishing rod'],['WpQuill','Feather quill'],['WpLid','Trash can lid']];
+const esc=s=>s.replace(/&/g,'&amp;');
+const turn=(f,n)=>`<div class="turn" tabindex="0" role="slider" aria-label="Turn ${esc(n)}" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" data-f="${f}"><img src="img/${f}.webp" alt="${esc(n)}" width="900" height="900" loading="lazy" draggable="false"><i></i></div>`;
+for(const k in G)document.getElementById('g-'+k).innerHTML=G[k].map(([f,n,t])=>`<div class="card${/Gator|Worm/.test(f)?' wide':''}">${turn(f,n)}<h3>${esc(n)}</h3>${t?`<p>${t}</p>`:''}</div>`).join('');
+document.getElementById('g-wp').innerHTML=W.map(([f,n])=>`<li><img src="img/${f}.webp" alt="" loading="lazy">${n}</li>`).join('');
+for(const e of document.querySelectorAll('[data-t]'))e.innerHTML=turn(e.dataset.t,e.dataset.n);
+for(const e of document.querySelectorAll('.turn')){
+ const lim={HgFish:4,Washer:4}[e.dataset.f];let at=0,x0=null,from=0,load=null;const pic=e.querySelector('i');
+ const get=()=>load??=new Promise((ok,no)=>{const m=new Image();m.onload=()=>{pic.style.backgroundImage=`url(${m.src})`;e.classList.remove('wait');ok()};m.onerror=()=>{load=null;e.classList.remove('wait');no()};m.src=`spin/${e.dataset.f}.webp`}).then(show,()=>{});
+ const show=()=>{if(lim)at=Math.max(-lim,Math.min(lim,at));const i=((Math.round(at)%24)+24)%24;pic.style.backgroundPosition=`${i%6*20}% ${Math.floor(i/6)*100/3}%`;e.classList.toggle('on',i!==0&&!!pic.style.backgroundImage);e.setAttribute('aria-valuenow',i*15)};
+ const want=()=>{if(!pic.style.backgroundImage)e.classList.add('wait');get()};
+ e.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse')get()});
+ e.addEventListener('pointerdown',v=>{x0=v.clientX;from=at;e.setPointerCapture(v.pointerId);want()});
+ e.addEventListener('pointermove',v=>{if(x0===null)return;at=from+(v.clientX-x0)/e.clientWidth*24;show()});
+ for(const n of['pointerup','pointercancel','lostpointercapture'])e.addEventListener(n,()=>{x0=null;at=Math.round(at)});
+ e.addEventListener('keydown',v=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[v.key];if(!d)return;v.preventDefault();at+=d;want();show()});
+}
+}</script>
+</body>
+</html>
